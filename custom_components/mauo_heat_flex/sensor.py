@@ -11,7 +11,7 @@ from .engine_client import summarize_baseline
 
 async def async_setup_entry(hass, entry, async_add_entities):
     data = hass.data[DOMAIN][entry.entry_id]
-    async_add_entities([MauoComfortGap(hass, entry, data), MauoPower(hass, entry, data), MauoBaselineSamples(hass, entry, data), MauoLastShadowGap(hass, entry, data), MauoAveragePower(hass, entry, data), MauoAverageGap(hass, entry, data), MauoBaselineCost(hass, entry, data), MauoProjectedSavings(hass, entry, data)], True)
+    async_add_entities([MauoComfortGap(hass, entry, data), MauoPower(hass, entry, data), MauoBaselineSamples(hass, entry, data), MauoLastShadowGap(hass, entry, data), MauoAveragePower(hass, entry, data), MauoAverageGap(hass, entry, data), MauoBaselineCost(hass, entry, data), MauoProjectedSavings(hass, entry, data), MauoSimulationSavings(hass, entry, data), MauoSimulationComfortHours(hass, entry, data)], True)
 
 
 class _MauoSensor(SensorEntity):
@@ -122,3 +122,21 @@ class MauoProjectedSavings(_BaselineSummarySensor):
     @property
     def native_value(self):
         return self.summary["estimated_savings_eur"]
+
+
+class MauoSimulationSavings(_MauoSensor):
+    _attr_name = "Seven day simulated savings"
+    _attr_native_unit_of_measurement = "EUR"
+
+    @property
+    def native_value(self):
+        return (self.data.get("simulation_result") or {}).get("summary", {}).get("estimated_savings_eur")
+
+
+class MauoSimulationComfortHours(_MauoSensor):
+    _attr_name = "Seven day simulated comfort violations"
+    _attr_native_unit_of_measurement = "h"
+
+    @property
+    def native_value(self):
+        return (self.data.get("simulation_result") or {}).get("summary", {}).get("comfort_violations_hours")

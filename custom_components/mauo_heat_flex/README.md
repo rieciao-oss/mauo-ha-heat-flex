@@ -9,6 +9,9 @@ MAUO Heat Flex is a Home Assistant integration for heat-pump cost and flexibilit
 - Provides local baseline samples, comfort gap, observed power, estimated cost and projected shadow savings.
 - Does not write to the heat pump, valves or SG Ready contacts in this alpha.
 - Supports a clearly labelled gas-boiler simulation mode for pilots without a heat pump.
+- Generates a deterministic 168-hour synthetic week for software and scheduling comparisons.
+- Stores telemetry locally. Sharing consent is off by default. A user-requested export is blocked until consent is explicitly enabled and is saved locally as JSON.
+- No automatic telemetry upload is implemented in this alpha.
 
 ## Install with HACS
 

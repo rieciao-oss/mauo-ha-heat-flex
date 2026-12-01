@@ -8,3 +8,29 @@ run_shadow_control:
       required: true
       selector:
         text:
+simulate_seven_days:
+  name: Simulate seven days
+  description: Generate 168 hours of synthetic gas-boiler conditions and a shadow comparison. Does not control equipment or upload data.
+  fields:
+    entry_id:
+      name: Config entry ID
+      required: true
+      selector:
+        text:
+    seed:
+      name: Random seed
+      required: false
+      selector:
+        number:
+          min: 1
+          max: 999999999
+          mode: box
+export_training_data:
+  name: Export training data
+  description: Save locally collected samples to a JSON file. Requires explicit user consent. No automatic upload is performed.
+  fields:
+    entry_id:
+      name: Config entry ID
+      required: true
+      selector:
+        text:

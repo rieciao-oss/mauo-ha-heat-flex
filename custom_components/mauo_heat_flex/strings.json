@@ -3,12 +3,25 @@
     "step": {
       "user": {
         "title": "MAUO Heat Flex",
-        "description": "Select existing Home Assistant entities. MAUO starts in read-only shadow mode.",
+        "description": "Choose a heat-pump connection or a synthetic gas-boiler simulation for a seven-day software test.",
+        "data": {"asset_type": "Asset type"}
+      },
+      "heat_pump": {
+        "title": "Connect existing Home Assistant entities",
+        "description": "MAUO reads these entities locally and starts in shadow mode.",
         "data": {
           "heat_pump_entity": "Heat pump",
           "room_temperature_entity": "Room temperature",
           "power_entity": "Heat pump power",
           "price_entity": "Electricity price"
+        }
+      },
+      "gas_boiler": {
+        "title": "Synthetic gas boiler test",
+        "description": "Creates 168 synthetic hourly observations. No device is required and no commands are sent.",
+        "data": {
+          "comfort_setpoint": "Comfort target (°C)",
+          "gas_price_eur_kwh": "Gas price (EUR/kWh)"
         }
       }
     }
@@ -17,10 +30,14 @@
     "step": {
       "init": {
         "title": "MAUO comfort target",
-        "data": {
-          "comfort_setpoint": "Comfort setpoint (°C)"
-        }
+        "data": {"comfort_setpoint": "Comfort setpoint (°C)"}
       }
+    }
+  },
+  "entity": {
+    "select": {
+      "control_mode": {"name": "Control mode"},
+      "training_data_sharing_consent": {"name": "Training data sharing consent"}
     }
   }
 }

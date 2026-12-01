@@ -1,0 +1,9 @@
+DOMAIN = "mauo_heat_flex"
+CONF_HEAT_PUMP = "heat_pump_entity"
+CONF_ROOM_TEMPERATURE = "room_temperature_entity"
+CONF_POWER = "power_entity"
+CONF_PRICE = "price_entity"
+CONF_MODE = "mode"
+CONF_ASSET_TYPE = "asset_type"
+MODES = ["shadow", "automatic", "paused"]
+ASSET_TYPES = ["heat_pump", "gas_boiler_simulation"]

@@ -1,0 +1,11 @@
+{
+  "domain": "mauo_heat_flex",
+  "name": "MAUO Heat Flex",
+  "version": "0.1.0",
+  "documentation": "https://github.com/mauo-energy/mauo-vpp",
+  "issue_tracker": "https://github.com/mauo-energy/mauo-vpp/issues",
+  "codeowners": ["@mauo-energy"],
+  "config_flow": true,
+  "iot_class": "local_polling",
+  "requirements": []
+}

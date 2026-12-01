@@ -1,0 +1,10 @@
+run_shadow_control:
+  name: Run shadow control
+  description: Calculate a read-only MAUO control snapshot without writing to devices.
+  fields:
+    entry_id:
+      name: Config entry ID
+      description: The MAUO Heat Flex config entry to evaluate.
+      required: true
+      selector:
+        text:

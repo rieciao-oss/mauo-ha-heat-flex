@@ -1,0 +1,16 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "MAUO Heat Flex",
+        "description": "Select existing Home Assistant entities. MAUO starts in read-only shadow mode.",
+        "data": {
+          "heat_pump_entity": "Heat pump",
+          "room_temperature_entity": "Room temperature",
+          "power_entity": "Heat pump power",
+          "price_entity": "Electricity price"
+        }
+      }
+    }
+  }
+}

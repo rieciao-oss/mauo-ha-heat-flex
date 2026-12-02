@@ -40,3 +40,4 @@ class MauoDataConsentSelect(SelectEntity):
         self._attr_current_option = option
         await data["store"].async_save({"history": data.get("history", []), "simulation_result": data.get("simulation_result"), "data_consent": consent})
         self.async_write_ha_state()
+        self.hass.bus.async_fire(f"{DOMAIN}_data_consent_changed", {"consent": consent})

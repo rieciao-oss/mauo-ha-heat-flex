@@ -24,6 +24,8 @@ class _MauoSensor(SensorEntity):
     async def async_added_to_hass(self):
         self.async_on_remove(async_track_state_change_event(self.hass, list(self._source_entities()), self._state_changed))
         self.async_on_remove(async_track_event(self.hass, f"{DOMAIN}_shadow_result", self._shadow_changed))
+        self.async_on_remove(async_track_event(self.hass, f"{DOMAIN}_simulation_result", self._shadow_changed))
+        self.async_on_remove(async_track_event(self.hass, f"{DOMAIN}_data_consent_changed", self._shadow_changed))
 
     def _source_entities(self):
         return {self.data.get(CONF_ROOM_TEMPERATURE, ""), self.data.get(CONF_POWER, "")}

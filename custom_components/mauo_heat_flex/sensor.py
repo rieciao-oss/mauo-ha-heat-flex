@@ -11,7 +11,7 @@ from .engine_client import summarize_baseline
 
 async def async_setup_entry(hass, entry, async_add_entities):
     data = hass.data[DOMAIN][entry.entry_id]
-    async_add_entities([MauoComfortGap(hass, entry, data), MauoPower(hass, entry, data), MauoBaselineSamples(hass, entry, data), MauoLastShadowGap(hass, entry, data), MauoAveragePower(hass, entry, data), MauoAverageGap(hass, entry, data), MauoBaselineCost(hass, entry, data), MauoProjectedSavings(hass, entry, data), MauoSimulationSavings(hass, entry, data), MauoSimulationComfortHours(hass, entry, data)], True)
+    async_add_entities([MauoComfortGap(hass, entry, data), MauoPower(hass, entry, data), MauoBaselineSamples(hass, entry, data), MauoLastShadowGap(hass, entry, data), MauoAveragePower(hass, entry, data), MauoAverageGap(hass, entry, data), MauoBaselineCost(hass, entry, data), MauoProjectedSavings(hass, entry, data), MauoSimulationSavings(hass, entry, data), MauoSimulationComfortHours(hass, entry, data), MauoSimulationReport(hass, entry, data), MauoDataSharingStatus(hass, entry, data)], True)
 
 
 class _MauoSensor(SensorEntity):
@@ -140,3 +140,43 @@ class MauoSimulationComfortHours(_MauoSensor):
     @property
     def native_value(self):
         return (self.data.get("simulation_result") or {}).get("summary", {}).get("comfort_violations_hours")
+
+
+class MauoSimulationReport(_MauoSensor):
+    _attr_name = "Seven day simulation report"
+
+    @property
+    def native_value(self):
+        result = self.data.get("simulation_result")
+        if not result:
+            return "not_run"
+        summary = result.get("summary", {})
+        return "review_ready" if summary.get("hours") == 168 else "incomplete"
+
+    @property
+    def extra_state_attributes(self):
+        result = self.data.get("simulation_result") or {}
+        summary = result.get("summary", {})
+        return {
+            "source": result.get("source", "not_available"),
+            "scenario": result.get("scenario"),
+            "hours": summary.get("hours", 0),
+            "baseline_cost_eur": summary.get("baseline_cost_eur"),
+            "controlled_cost_eur": summary.get("controlled_cost_eur"),
+            "estimated_savings_eur": summary.get("estimated_savings_eur"),
+            "comfort_violations_hours": summary.get("comfort_violations_hours"),
+            "controller": summary.get("controller"),
+            "warning": "Synthetic rule-control comparison. Not a measured saving or MPC validation.",
+        }
+
+
+class MauoDataSharingStatus(_MauoSensor):
+    _attr_name = "Data sharing status"
+
+    @property
+    def native_value(self):
+        return "consented_for_manual_local_export" if self.data.get("data_consent", False) else "local_only"
+
+    @property
+    def extra_state_attributes(self):
+        return {"automatic_upload": False, "consent_default": "off", "export_location": "Home Assistant config/mauo_exports"}

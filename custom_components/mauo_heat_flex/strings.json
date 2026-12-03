@@ -39,5 +39,13 @@
       "control_mode": {"name": "Control mode"},
       "training_data_sharing_consent": {"name": "Training data sharing consent"}
     }
+  },
+  "selector": {
+    "asset_type": {
+      "options": {
+        "heat_pump": "Connect an existing Home Assistant heat pump",
+        "gas_boiler_simulation": "Run a seven-day demo without equipment"
+      }
+    }
   }
 }

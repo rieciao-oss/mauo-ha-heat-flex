@@ -23,7 +23,15 @@ class MauoHeatFlexConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             if user_input.get(CONF_ASSET_TYPE) == "gas_boiler_simulation":
                 return await self.async_step_gas_boiler()
             return await self.async_step_heat_pump()
-        schema = vol.Schema({vol.Required(CONF_ASSET_TYPE, default="heat_pump"): vol.In(ASSET_TYPES)})
+        schema = vol.Schema({
+            vol.Required(CONF_ASSET_TYPE, default="gas_boiler_simulation"): selector.SelectSelector(
+                selector.SelectSelectorConfig(
+                    options=ASSET_TYPES,
+                    mode=selector.SelectSelectorMode.DROPDOWN,
+                    translation_key=CONF_ASSET_TYPE,
+                )
+            )
+        })
         return self.async_show_form(step_id="user", data_schema=schema)
 
     async def async_step_heat_pump(self, user_input=None):

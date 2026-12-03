@@ -3,7 +3,6 @@ from __future__ import annotations
 
 from homeassistant.components.sensor import SensorEntity
 from homeassistant.const import UnitOfPower, UnitOfTemperature
-from homeassistant.helpers.event import async_track_event, async_track_state_change_event
 
 from .const import CONF_HEAT_PUMP, CONF_POWER, CONF_ROOM_TEMPERATURE, DOMAIN
 from .engine_client import summarize_baseline
@@ -22,16 +21,25 @@ class _MauoSensor(SensorEntity):
         self._attr_unique_id = f"{entry.entry_id}_{self.__class__.__name__.lower()}"
 
     async def async_added_to_hass(self):
-        self.async_on_remove(async_track_state_change_event(self.hass, list(self._source_entities()), self._state_changed))
-        self.async_on_remove(async_track_event(self.hass, f"{DOMAIN}_shadow_result", self._shadow_changed))
-        self.async_on_remove(async_track_event(self.hass, f"{DOMAIN}_simulation_result", self._shadow_changed))
-        self.async_on_remove(async_track_event(self.hass, f"{DOMAIN}_data_consent_changed", self._shadow_changed))
+        self.async_on_remove(
+            self.hass.bus.async_listen("state_changed", self._state_changed)
+        )
+        for event_name in (
+            f"{DOMAIN}_shadow_result",
+            f"{DOMAIN}_simulation_result",
+            f"{DOMAIN}_data_consent_changed",
+        ):
+            self.async_on_remove(
+                self.hass.bus.async_listen(event_name, self._shadow_changed)
+            )
 
     def _source_entities(self):
         return {self.data.get(CONF_ROOM_TEMPERATURE, ""), self.data.get(CONF_POWER, "")}
 
     async def _state_changed(self, event):
-        self.async_write_ha_state()
+        entity_id = event.data.get("entity_id")
+        if entity_id in self._source_entities():
+            self.async_write_ha_state()
 
     async def _shadow_changed(self, event):
         self.async_write_ha_state()
